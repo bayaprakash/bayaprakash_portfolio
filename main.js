@@ -1,6 +1,9 @@
 // Feature-detect Popover API before loading fallback if needed
 if (!Object.hasOwn(HTMLElement.prototype, "popover")) {
-  import("https://unpkg.com/@oddbird/popover-polyfill@latest/dist/popover.min.js").catch(() => {});
+  const polyfill = document.createElement("script");
+  polyfill.type = "module";
+  polyfill.src = "https://unpkg.com/@oddbird/popover-polyfill@latest/dist/popover.min.js";
+  document.head.appendChild(polyfill);
 }
 
 // Responsive Navbar measurement (inline when row fits, popover when narrow)
